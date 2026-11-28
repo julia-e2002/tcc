@@ -28,16 +28,20 @@ Compara duas formas de entrada para o EEG-Conformer (Song et al., 2023) na class
 - **A planilha** é a versão mais fácil de ler para comparar as variações de cada parâmetro.
 ## Resultado principal
  
-Configuração padrão, validação cruzada de 5 folds por situação, média de três sementes (42, 7 e 2024; desvio padrão populacional).
+Comparação entre 1D e 2D com a semente 42:
  
-| Entrada | Acurácia | Precisão | Recall | F1-score | Acurácia balanceada | AUC |
-|---|---:|---:|---:|---:|---:|---:|
-| 1D | 0,5223 ± 0,0065 | 0,5043 ± 0,0115 | 0,4710 ± 0,0790 | 0,4520 ± 0,0555 | 0,5171 | 0,5312 |
-| 2D | **0,5647 ± 0,0074** | **0,5475 ± 0,0046** | **0,5586 ± 0,0303** | **0,5487 ± 0,0168** | **0,5623** | **0,5682** |
+| Métrica | Acaso | 1D | 2D | Diferença (2D − 1D) |
+|---|---:|---:|---:|---:|
+| Acurácia | 0,5140 | 0,5248 | **0,5712** | +0,0464 |
+| Acurácia balanceada | 0,5000 | 0,5080 | **0,5659** | +0,0579 |
+| AUC | 0,5000 | 0,5108 | **0,5763** | +0,0655 |
+| Precisão | 0,4860 | 0,4890 | **0,5532** | +0,0642 |
+| Recall | – | 0,3764 | **0,5589** | +0,1825 |
+| F1-score | – | 0,3868 | **0,5523** | +0,1655 |
+
+A coluna "Acaso" é o valor de um classificador que não discrimina as classes: a acurácia da classe majoritária (0,514) e a fração de janelas ansiosas como precisão (0,486). Recall e F1-score não têm referência única de acaso.
  
-Com as classes quase equilibradas (48,6% de janelas ansiosas), um classificador que sempre responde a classe majoritária acerta 0,514.
- 
-### O protocolo de validação muda tudo
+### O protocolo de validação 
  
 Acurácia com a semente 42:
  
@@ -65,7 +69,7 @@ A base **DASPS** (Database for Anxious States based on a Psychological Stimulati
 | `"pasta"` | Pasta local ou no Drive, definida em `PASTA_LOCAL` |
 | `"sintetico"` | Base artificial, só para testar o fluxo, sem download |
  
-Fonte original da base: <https://ieee-dataport.org/open-access/dasps-database>. Respeite os termos de uso dela.
+Fonte original da base: <https://ieee-dataport.org/open-access/dasps-database>. 
  
 ## Como reproduzir
  
@@ -87,7 +91,6 @@ Para reproduzir uma linha do CSV, altere na célula de configuração o parâmet
 | `adaptacao_2d` | `ADAPTACAO_2D` |
 | `semente` | `SEMENTE` |
  
-Os valores aceitos para cada parâmetro aparecem na própria coluna do CSV.
  
 ## Ambiente
  
