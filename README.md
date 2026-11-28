@@ -69,7 +69,7 @@ Fonte original da base: <https://ieee-dataport.org/open-access/dasps-database>. 
  
 ## Como reproduzir
  
-1. Abra o notebook no Colab: [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SEU_USUARIO/NOME_DO_REPO/blob/main/tcc_eeg_conformer.ipynb)
+1. Abra o notebook no Colab: [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/julia-e2002/tcc/blob/main/tcc_eeg_conformer.ipynb)
 2. Use **Ambiente de execução → Alterar tipo → GPU (T4)**.
 3. Na célula de configuração, deixe `FONTE = "github"` e `MODO = "completo"`.
 4. Execute todas as células. Cada versão (1D e 2D) leva poucos minutos na T4.
